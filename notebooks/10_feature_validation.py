@@ -128,8 +128,12 @@ print("Share eval/manual_check/annotation_rater_A.xlsx with one rater and _B wit
 
 # %%
 #@title Agreement analysis (run when both workbooks are back in eval/manual_check/ as annotation_rater_A.xlsx and _B.xlsx)
-import numpy as np
+import sys
+import numpy as np, pandas as pd
 from sklearn.metrics import cohen_kappa_score, f1_score
+sys.path.insert(0, "/content")
+import features_lib as L  # standalone: needs only Settings above and the features_lib.py cell, not the sampling cell
+ITEMS, NO = list(L.FRAME_ITEMS), L.NOT_OBS
 
 def load(rater):
     s = pd.read_excel(f"{MC}/annotation_rater_{rater}.xlsx", sheet_name="Annotate", dtype=str).set_index("frame_id")
