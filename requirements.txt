@@ -1,0 +1,14 @@
+# Analysis (CPU; Parts C, E–H and the table scripts)
+numpy
+pandas
+scipy
+scikit-learn
+statsmodels
+matplotlib
+openpyxl
+pillow
+jinja2
+python-docx
+# GPU parts (A, B, D) on a Colab T4, pinned versions used for the reported run
+transformers==5.18.0
+qwen-vl-utils==0.0.14

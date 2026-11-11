@@ -1,0 +1,39 @@
+\begin{table}
+\caption{H1: prediction of Extraversion and Conscientiousness on the held-out Testing split (n = 130). 95\% CIs from bootstrap resamples of Testing participants. Calibration fitted on Training, selected on Validation, scored once on Testing.}
+\label{tab:h1_final}
+\begin{tabular}{llllll}
+\toprule
+ &  & MAE & RMSE & R² [95\% CI] & r [95\% CI] \\
+Outcome & Approach &  &  &  &  \\
+\midrule
+\multirow[t]{6}{*}{Observer-rated X} & Mean baseline & .416 & .545 & −.031 [−.120, −.001] &  \\
+ & Direct Qwen3-VL score, 8 frames & .498 & .656 & −.493 [−1.056, −.108] & .23 [.02, .42] \\
+ & Direct Qwen3-VL score, 16 frames & .470 & .597 & −.234 [−.654, .061] & .32 [.12, .49] \\
+ & Direct Qwen3-VL score, 32 frames & .446 & .589 & −.201 [−.636, .112] & .34 [.13, .51] \\
+ & Calibrated direct score (linear on V32) & .384 & .508 & .104 [−.025, .201] & .34 [.13, .51] \\
+ & Behaviour features → Ridge (alpha 1000) & .414 & .539 & −.009 [−.088, .023] & .20 [−.02, .40] \\
+\cline{1-6}
+\multirow[t]{6}{*}{Observer-rated C} & Mean baseline & .368 & .459 & −.021 [−.103, .000] &  \\
+ & Direct Qwen3-VL score, 8 frames & .785 & .885 & −2.794 [−3.960, −2.014] & .35 [.20, .50] \\
+ & Direct Qwen3-VL score, 16 frames & .766 & .857 & −2.558 [−3.633, −1.843] & .40 [.26, .53] \\
+ & Direct Qwen3-VL score, 32 frames & .750 & .845 & −2.458 [−3.557, −1.747] & .40 [.26, .54] \\
+ & Calibrated direct score (Ridge on V8+V16+V32 (alpha 1000)) & .344 & .436 & .080 [.002, .128] & .39 [.25, .53] \\
+ & Behaviour features → Ridge (alpha 10000) & .367 & .458 & −.016 [−.098, .007] & .17 [.02, .34] \\
+\cline{1-6}
+\multirow[t]{6}{*}{Self-reported X} & Mean baseline & .697 & .838 & −.001 [−.044, .000] &  \\
+ & Direct Qwen3-VL score, 8 frames & .761 & .953 & −.293 [−.580, −.056] & .05 [−.15, .25] \\
+ & Direct Qwen3-VL score, 16 frames & .702 & .874 & −.088 [−.326, .101] & .21 [.01, .38] \\
+ & Direct Qwen3-VL score, 32 frames & .707 & .898 & −.148 [−.413, .067] & .16 [−.06, .35] \\
+ & Calibrated direct score (linear on V16) & .692 & .829 & .022 [−.031, .045] & .21 [.01, .38] \\
+ & Behaviour features → Ridge (alpha 1000) & .696 & .836 & .006 [−.043, .022] & .09 [−.08, .25] \\
+\cline{1-6}
+\multirow[t]{6}{*}{Self-reported C} & Mean baseline & .460 & .580 & −.007 [−.060, .000] &  \\
+ & Direct Qwen3-VL score, 8 frames & 1.254 & 1.377 & −4.667 [−6.629, −3.433] & .10 [−.07, .27] \\
+ & Direct Qwen3-VL score, 16 frames & 1.231 & 1.351 & −4.459 [−6.346, −3.299] & .12 [−.06, .29] \\
+ & Direct Qwen3-VL score, 32 frames & 1.219 & 1.343 & −4.394 [−6.257, −3.246] & .10 [−.09, .27] \\
+ & Calibrated direct score (linear on V8) & .461 & .579 & −.002 [−.066, .030] & .10 [−.07, .27] \\
+ & Behaviour features → Ridge (alpha 10000) & .460 & .580 & −.005 [−.056, .005] & .07 [−.13, .26] \\
+\cline{1-6}
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Frame Annotation Guide</title>
+<style>
+  :root { --ink: #1b2230; --muted: #5b6577; --accent: #2c4c9c; --soft: #eef2fa; --warn: #fdf3e7; --warn-ink: #8a4b12; --line: #dde1e8; }
+  @page { size: A4; margin: 16mm 15mm; }
+  body { font: 10.5pt/1.5 "Segoe UI", Calibri, Arial, sans-serif; color: var(--ink); max-width: 760px; margin: 0 auto; padding: 24px 16px; }
+  h1 { font-size: 21pt; margin: 0 0 4px; line-height: 1.2; }
+  h2 { font-size: 14pt; color: var(--accent); margin: 26px 0 8px; break-after: avoid; }
+  h3 { font-size: 11.5pt; margin: 16px 0 4px; break-after: avoid; }
+  p { margin: 0 0 8px; }
+  .sub { color: var(--muted); margin-bottom: 18px; }
+  .box { background: var(--soft); border-radius: 6px; padding: 12px 16px; margin: 12px 0; break-inside: avoid; }
+  .warn { background: var(--warn); color: var(--warn-ink); }
+  .box p:last-child, .box ul:last-child, .box ol:last-child { margin-bottom: 0; }
+  ol, ul { margin: 0 0 10px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 9.8pt; break-inside: avoid; }
+  th, td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { background: var(--soft); }
+  code { font-family: Consolas, monospace; font-size: 9.5pt; background: #f2f4f7; padding: 1px 4px; border-radius: 3px; }
+  .item { border-left: 3px solid var(--accent); padding: 2px 0 2px 14px; margin: 14px 0; break-inside: avoid; }
+  .item h3 { margin-top: 0; }
+  .lab { font-weight: 600; }
+</style>
+</head>
+<body>
+
+<h1>Frame annotation guide</h1>
+<p class="sub">ICT302 Team Croton · for Mahsa and Sacaria · task #8 in the plan, due <b>Saturday 7 November</b> · about 1.5–2 hours each</p>
+
+<h2>1. What this is and why we need it</h2>
+<p>For our project, an AI model (Qwen3-VL) looked at still pictures (frames) from the interview videos and answered six simple questions about each picture. For example: <i>is the person smiling?</i> or <i>where are they looking?</i> Every number in our results is built from these answers.</p>
+<p>Dr Noor asked us to check whether the AI's answers are actually correct. The standard way to check this is to have <b>two people answer the same questions independently</b> and then compare:</p>
+<ul>
+  <li><b>you vs each other:</b> do two humans agree? This tells us how clear each question is;</li>
+  <li><b>the AI vs you:</b> does the AI agree with humans? This tells us how reliable the AI is.</li>
+</ul>
+<p>You are the two humans. Your answers become a table in the paper, so careful work here matters a lot.</p>
+
+<h2>2. What you get</h2>
+<ul>
+  <li><b>Mahsa:</b> <code>annotation_rater_A.xlsx</code></li>
+  <li><b>Sacaria:</b> <code>annotation_rater_B.xlsx</code></li>
+</ul>
+<p>Both files contain the <b>same 144 pictures</b>, one per row. Each picture is from a different interview participant. There are two sheets:</p>
+<ul>
+  <li><b>Instructions:</b> the six questions, with exactly the same wording the AI got.</li>
+  <li><b>Annotate:</b> where you work. Columns: <code>frame_id</code>, the picture, six answer columns, and <code>comment</code>.</li>
+</ul>
+<p>Some pictures were chosen on purpose because they are tricky (hands near the face, people looking away, hands out of view). Do not worry if many look similar or some are hard. That is expected.</p>
+
+<h2>3. The rules</h2>
+<div class="box warn">
+<ol>
+  <li><b>Work alone.</b> Do not talk to each other about the pictures, and do not compare answers, until <b>both</b> files are handed in. If you discuss them, the comparison becomes meaningless.</li>
+  <li><b>Only describe what you can see in that one picture.</b> Don't guess what happened before or after, and don't judge emotions, personality or appearance.</li>
+  <li><b>Answer every cell</b> using the dropdown. Don't type your own words. If you are unsure, pick the best option and write a short note in <code>comment</code>.</li>
+  <li><b>Don't change</b> the column names, the order of rows or the file name.</li>
+  <li><b>Privacy:</b> the pictures show real participants' faces.
+    <ul>
+      <li>Don't screenshot them, forward them, post them, or upload them anywhere else. That includes ChatGPT or any other AI tool.</li>
+      <li>Work on your own laptop and delete your copy after you hand it in.</li>
+      <li>This is required by the dataset licence.</li>
+    </ul>
+  </li>
+</ol>
+</div>
+
+<h2>4. Step by step</h2>
+<ol>
+  <li>Download your file from the Google Drive link Timur sends you.</li>
+  <li>Open it in <b>Microsoft Excel</b>, the desktop app or Excel online through your Murdoch Office 365 account. <b>Don't use Google Sheets:</b> it can drop the pictures and the dropdowns.</li>
+  <li>Read the <b>Instructions</b> sheet once, then this guide's section 5.</li>
+  <li>Go to the <b>Annotate</b> sheet. For each row, look at the picture and pick one answer in each of the six columns. Click a cell and use the small arrow to open the dropdown.</li>
+  <li><b>Save often</b> (Ctrl+S). You can stop and continue later. Doing it in 2–3 sittings is fine and helps you stay focused.</li>
+  <li>When all 144 rows are filled, send the file back to Timur by Murdoch email or Teams (not WhatsApp), with the same file name.</li>
+</ol>
+
+<h2>5. How to answer each column</h2>
+<p><b>"Left" and "right" always mean as seen in the picture</b>, from your point of view as the viewer, not the person's own left and right. <b><code>not_observable</code></b> means "I cannot judge this from this picture". It does not mean "no".</p>
+
+<div class="item">
+<h3>smiling: is the person smiling (corners of the mouth raised)?</h3>
+<ul>
+  <li><span class="lab">yes:</span> the corners of the mouth are clearly raised, including a small polite smile.</li>
+  <li><span class="lab">no:</span> a neutral mouth, or a mouth open because the person is talking but not smiling.</li>
+  <li><span class="lab">not_observable:</span> the mouth is hidden (hand, microphone, cut off), too blurry or dark, or the face is turned too far away.</li>
+</ul>
+</div>
+
+<div class="item">
+<h3>gaze: where are the eyes looking?</h3>
+<ul>
+  <li><span class="lab">camera:</span> the person looks straight into the camera, as if at you.</li>
+  <li><span class="lab">left / right:</span> the eyes look towards the left or right side of the picture.</li>
+  <li><span class="lab">up / down:</span> the eyes look clearly above or below the camera, e.g. down at notes or a keyboard.</li>
+  <li><span class="lab">eyes_closed:</span> eyes shut, including a blink caught in the picture.</li>
+  <li><span class="lab">not_observable:</span> the eyes cannot be seen (glare on glasses, too dark, too small, face turned away).</li>
+</ul>
+</div>
+
+<div class="item">
+<h3>head: the position of the head</h3>
+<ul>
+  <li><span class="lab">frontal:</span> the face points at the camera. Most pictures will be this.</li>
+  <li><span class="lab">turned_left / turned_right:</span> the face is turned so the nose points towards the left or right side of the picture.</li>
+  <li><span class="lab">tilted:</span> the head leans sideways towards a shoulder.</li>
+  <li><span class="lab">down / up:</span> the chin is clearly lowered or raised.</li>
+  <li><span class="lab">not_observable:</span> the head is cut off or cannot be judged.</li>
+  <li>If two apply (e.g. turned and tilted), pick the one that is <b>most obvious</b> and add a comment.</li>
+</ul>
+</div>
+
+<div class="item">
+<h3>hands_visible: is at least one hand visible?</h3>
+<ul>
+  <li><span class="lab">yes:</span> any part of a hand is in the picture, even a few fingers at the edge.</li>
+  <li><span class="lab">no:</span> no hand anywhere in the picture.</li>
+  <li><span class="lab">not_observable:</span> only if the picture is too dark or blurry to tell.</li>
+</ul>
+</div>
+
+<div class="item">
+<h3>gesturing: is a hand raised in front of the body as in a gesture, rather than resting?</h3>
+<ul>
+  <li><span class="lab">yes:</span> a hand is up and moving or held in the air as people do when they explain something.</li>
+  <li><span class="lab">no:</span> a hand is visible but resting, e.g. on the desk, in the lap, or touching the face (that is self-touch, not a gesture).</li>
+  <li><span class="lab">not_observable:</span> <b>no hand is visible</b>. The person might be gesturing below the camera; we can't know.</li>
+</ul>
+</div>
+
+<div class="item">
+<h3>self_touch: is a hand touching the person's own face, hair or neck?</h3>
+<ul>
+  <li><span class="lab">yes:</span> a hand or fingers touch the face, chin, hair or neck, e.g. chin on hand, fixing hair, rubbing the neck.</li>
+  <li><span class="lab">no:</span> the face, hair and neck are visible and no hand touches them. You can judge this even when the hands are out of view, because a hand touching the face would be in the picture.</li>
+  <li><span class="lab">not_observable:</span> the face or neck area is itself hidden or cut off, so you can't tell.</li>
+</ul>
+</div>
+
+<div class="box">
+<p><b>The two trickiest columns are gesturing and self-touch</b>, because hands are often outside the picture. Dr Noor asked us to look at these two especially carefully. Use the rules above, and when in doubt write a comment.</p>
+</div>
+
+<h2>6. Quick examples</h2>
+<table>
+  <tr><th>What you see</th><th>smiling</th><th>gaze</th><th>head</th><th>hands_visible</th><th>gesturing</th><th>self_touch</th></tr>
+  <tr><td>Head-and-shoulders, neutral face, looking into the camera, no hands in view</td><td>no</td><td>camera</td><td>frontal</td><td>no</td><td>not_observable</td><td>no</td></tr>
+  <tr><td>Smiling, looking down at the desk, one hand raised mid-explanation</td><td>yes</td><td>down</td><td>down</td><td>yes</td><td>yes</td><td>no</td></tr>
+  <tr><td>Chin resting on a hand that covers the mouth, eyes to the right side of the picture</td><td>not_observable</td><td>right</td><td>frontal</td><td>yes</td><td>no</td><td>yes</td></tr>
+  <tr><td>Caught mid-blink, face slightly towards the left of the picture</td><td>no</td><td>eyes_closed</td><td>turned_left</td><td>no</td><td>not_observable</td><td>no</td></tr>
+</table>
+
+<h2>7. After you hand it in</h2>
+<p>Timur compares the two files with each other and with the AI's answers, and makes the validation table: agreement per column (Cohen's κ, % agreement, F1) and how often each column was "not observable". After that, your next task (#14, due 10 November) is a short subsection in the paper. It explains which behaviours were easy to judge and which were hard, and why. Your notes in the <code>comment</code> column will help a lot with this.</p>
+<p>Questions about the task: ask Timur or Zhanibek. Please don't ask each other about specific pictures until both files are in.</p>
+
+</body>
+</html>

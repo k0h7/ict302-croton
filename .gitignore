@@ -1,0 +1,44 @@
+# Allow-list: everything is ignored unless listed below.
+# Never add videos, frames, transcripts, model outputs, per-participant rows, annotation sheets or key.csv
+# (AVI-Personality terms: academic, non-commercial, no redistribution, no re-identification).
+/*
+!/.gitignore
+!/README.md
+!/requirements.txt
+
+# Code
+!/notebooks/
+/notebooks/**/__pycache__/
+
+# Aggregate results only
+!/eval/
+/eval/*
+!/eval/h1_final.csv
+!/eval/feature_validation.csv
+!/eval/task3/
+
+# Documentation (no emails, handoffs, meeting notes or personal reports)
+!/docs/
+/docs/*
+!/docs/dataset.md
+!/docs/tech-environment.md
+!/docs/variable-definitions.md
+!/docs/Variable_Definitions.xlsx
+!/docs/h2-statistical-review.md
+!/docs/pipeline-answers.md
+!/docs/results-full-run.md
+!/docs/ICT302 Croton - VLM Pipeline Technical Runbook.pdf
+!/docs/annotation-guide-mahsa-sacaria.html
+!/docs/Annotation_Guide_Mahsa_Sacaria.pdf
+!/docs/task2-guide-mahsa-sacaria.html
+!/docs/Task2_Guide_Mahsa_Sacaria.pdf
+!/docs/Feature_Validation_Table.docx
+!/docs/make_feature_validation_table.py
+!/docs/make_results_tables.py
+!/docs/results-tables-2026-11-11/
+!/docs/noor-review-2026-10-30/
+/docs/noor-review-2026-10-30/*
+!/docs/noor-review-2026-10-30/figures/
+!/docs/noor-review-2026-10-30/make_figures.py
+
+.DS_Store

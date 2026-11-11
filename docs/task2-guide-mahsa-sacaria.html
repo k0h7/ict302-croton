@@ -1,0 +1,320 @@
+<title>Task 2 Starter Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Public+Sans:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: one readable column, numbered steps on a left spine, code in tinted wells */
+:root {
+  --bg: #f6f7f5; --surface: #ffffff; --fg: #1d2421; --muted: #5b6661;
+  --line: #d9dfdb; --accent: #1f6f5c; --accent-soft: #e2efe9; --warn: #8a5a00; --warn-soft: #fbf1dc;
+  --code-bg: #eef1ef;
+  --display: "Literata", Georgia, serif;
+  --body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #141917; --surface: #1b211e; --fg: #e4ebe7; --muted: #9aa7a1;
+  --line: #2c3531; --accent: #6cc4a8; --accent-soft: #1d3029; --warn: #e3b55c; --warn-soft: #2f2715;
+  --code-bg: #101412; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #141917; --surface: #1b211e; --fg: #e4ebe7; --muted: #9aa7a1;
+  --line: #2c3531; --accent: #6cc4a8; --accent-soft: #1d3029; --warn: #e3b55c; --warn-soft: #2f2715;
+  --code-bg: #101412; color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font: 16px/1.65 var(--body); }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 48px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; line-height: 1.25; margin: 0; }
+h1 { font-size: 2.1rem; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.1rem; }
+p, ul, ol { margin: 0; }
+section { display: flex; flex-direction: column; gap: 14px; }
+.eyebrow { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.lede { font-size: 1.1rem; color: var(--muted); max-width: 62ch; }
+ul, ol { padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+code { font-family: var(--mono); font-size: .88em; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+strong { font-weight: 600; }
+
+.idea { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.idea div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.idea b { font-family: var(--display); font-size: 1rem; }
+.idea span { color: var(--muted); font-size: .93rem; }
+
+dl { margin: 0; display: grid; grid-template-columns: minmax(130px, 200px) 1fr; border-top: 1px solid var(--line); }
+dt, dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--line); }
+dt { font-weight: 600; padding-right: 16px; }
+dd { color: var(--muted); }
+@media (max-width: 520px) { dl { grid-template-columns: 1fr; } dt { border-bottom: 0; padding-bottom: 0; } }
+
+.note { background: var(--warn-soft); color: var(--fg); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.note h3 { color: var(--warn); font-size: 1rem; }
+.good { background: var(--accent-soft); border-radius: 10px; padding: 14px 16px; }
+
+.steps { display: flex; flex-direction: column; gap: 28px; counter-reset: step; }
+.step { display: grid; grid-template-columns: 40px 1fr; gap: 14px; }
+.step > .n { counter-increment: step; width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--bg);
+  display: grid; place-items: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.step > .n::before { content: counter(step); }
+.step > .body { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+
+.code { position: relative; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; }
+.code pre { margin: 0; padding: 14px 16px; overflow-x: auto; font: 13.5px/1.55 var(--mono); }
+.code button { position: absolute; top: 8px; right: 8px; font: 600 12px var(--body); color: var(--accent); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.code button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.expect { font-size: .93rem; color: var(--muted); }
+.expect b { color: var(--fg); }
+
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-weight: 600; color: var(--muted); font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; }
+footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); padding-top: 16px; }
+.print-only { display: none; }
+@media print {
+  :root { --bg: #ffffff; --surface: #ffffff; --fg: #1d2421; --muted: #4f5a55; --line: #d9dfdb; --accent: #1f6f5c;
+    --accent-soft: #e2efe9; --warn: #8a5a00; --warn-soft: #fbf1dc; --code-bg: #f1f3f2; color-scheme: light; }
+  body { font-size: 11pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .wrap { padding-block: 0; gap: 26px; max-width: none; }
+  .code button { display: none; }
+  .code pre { white-space: pre-wrap; overflow: visible; font-size: 9pt; }
+  .print-only { display: block; }
+  .step, .code, .note, .good, .idea div, table, tr, dt, dd { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}
+</style>
+
+<div class="wrap">
+
+<header style="display:flex;flex-direction:column;gap:12px">
+  <div class="eyebrow">ICT302 · Team Croton · for Mahsa and Sacaria</div>
+  <h1>Task 2: your starter guide</h1>
+  <p class="lede">You don't need to know anything about AI to do this. This page explains the project in plain words, then walks you through the work step by step, with code you can copy and paste.</p>
+</header>
+
+<section>
+  <h2>The project in one minute</h2>
+  <p>Many companies now ask job applicants to record short video answers to interview questions. Our dataset has <strong>646 people</strong>, each answering <strong>6 questions</strong> on video. Every person also has <strong>personality scores</strong>, given by trained psychologists who watched them.</p>
+  <p>Our research question: <strong>can an AI that watches these videos tell us something about a person's personality?</strong></p>
+  <div class="idea">
+    <div><b>What we tried first</b><span>We showed the videos to an AI and asked it to give a personality score from 1 to 5 directly. It gave almost everyone the same score, so this did not work well.</span></div>
+    <div><b>What we do now</b><span>The AI only describes what it sees: how often the person smiles, where they look, how much they move their hands. It does not judge personality.</span></div>
+    <div><b>Your part</b><span>Check whether those descriptions can predict personality, and compare that with simpler methods. In short, you build the scoreboard.</span></div>
+  </div>
+  <p>Timur and Zhanibek are making the AI descriptions now (about one more week). You can start today, because two of the three methods you compare do not need them.</p>
+</section>
+
+<section>
+  <h2>Words you will see</h2>
+  <dl>
+    <dt>Extraversion (X)</dt><dd>One personality trait: how outgoing, talkative and sociable someone is.</dd>
+    <dt>Conscientiousness (C)</dt><dd>Another trait: how organised, careful and hard-working someone is. We focus on X and C.</dd>
+    <dt>True score</dt><dd>The X or C score the psychologists gave each person, on a 1–5 scale. This is the "correct answer" we try to predict. Column names: <code>p_X_observer</code> and <code>p_C_observer</code>.</dd>
+    <dt>Prediction</dt><dd>Our guess of someone's score. A method is good if its guesses are close to the true scores.</dd>
+    <dt>Training, Validation, Testing</dt><dd>The dataset already puts every person into one of these three groups. Think of Training and Validation as the <strong>textbook</strong> (516 people) and Testing as the <strong>exam</strong> (130 people). A method may learn from the textbook, but we grade it only on the exam, on people it has never seen.</dd>
+    <dt>Ridge regression</dt><dd>A simple formula that learns from the textbook how much each behaviour counts, for example "smiling adds a little to extraversion". Then it uses that formula on exam people.</dd>
+    <dt>Google Colab</dt><dd>A free website from Google where you run Python code in your browser. Nothing to install.</dd>
+  </dl>
+</section>
+
+<section>
+  <h2>The three methods you compare</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Method</th><th>What it does</th><th>Ready?</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. Average guess</strong></td><td>Gives every exam person the average score from the textbook. The "lazy" method: any real method should beat it.</td><td>Yes, today</td></tr>
+      <tr><td><strong>2. AI scores directly</strong></td><td>The 1–5 scores the AI gave in October after watching the videos. Already computed.</td><td>Yes, today</td></tr>
+      <tr><td><strong>3. Behaviour → Ridge</strong></td><td>Ridge regression trained on the AI's behaviour descriptions.</td><td>Next week. Build it now with fake data.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>How we measure "good"</h2>
+  <dl>
+    <dt>MAE</dt><dd>Average miss. MAE = 0.4 means the guesses are off by 0.4 points on the 1–5 scale, on average. <strong>Lower is better.</strong></dd>
+    <dt>RMSE</dt><dd>Like MAE, but big misses count extra. <strong>Lower is better.</strong></dd>
+    <dt>r (correlation)</dt><dd>Does the method put people in the right order, higher scores for people who really are higher? 0 means no idea, 1 means perfect order. <strong>Higher is better.</strong> Method 1 gives everyone the same number, so it has no r. Write "—".</dd>
+  </dl>
+  <div class="note">
+    <h3>Important for your write-up</h3>
+    <p>The average guess can get a good MAE while knowing nothing, because most people really are close to the average. So <strong>r is the main number</strong>. Also, the AI's direct scores in method 2 are very similar for everyone, so they may look bad on MAE even when their r is decent. Say this in your explanation.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Before you start</h2>
+  <ul>
+    <li>Ask Timur or Zhanibek to share the file <code>participant_level.csv</code> with your Murdoch Google account. Download it to your computer.</li>
+    <li>Open <a href="https://colab.research.google.com" style="color:var(--accent)">colab.research.google.com</a>, sign in, and click <strong>New notebook</strong>. A free account is enough; you do not need a GPU.</li>
+    <li class="print-only"><strong>Reading this as a PDF?</strong> Copying code out of a PDF can lose the spaces at the start of lines, and Python then shows <code>IndentationError</code>. To avoid this, open the notebook file <code>task2_starter.ipynb</code> we sent you (in Colab: <strong>File → Upload notebook</strong>). It has the same cells, ready to run.</li>
+    <li>Each grey box below is one <strong>cell</strong>. Copy it into a cell in Colab, then press <strong>Shift + Enter</strong> to run it. Run them in order.</li>
+  </ul>
+  <div class="note">
+    <h3>Data rules (from the dataset licence)</h3>
+    <ul>
+      <li>Do not share the file with anyone outside the team, and do not upload it anywhere public (GitHub, WhatsApp groups, other AI chatbots).</li>
+      <li>Only share results as summary numbers, like the final table. Never share rows about individual people.</li>
+      <li>Delete your downloaded copy when the project ends.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Step by step</h2>
+  <div class="steps">
+
+    <div class="step"><div class="n"></div><div class="body">
+      <h3>Upload the file</h3>
+      <p>Run this cell. A "Choose files" button appears. Pick <code>participant_level.csv</code>.</p>
+      <div class="code"><button type="button">Copy</button><pre>from google.colab import files
+files.upload()</pre></div>
+    </div></div>
+
+    <div class="step"><div class="n"></div><div class="body">
+      <h3>Load it and split into textbook and exam</h3>
+      <div class="code"><button type="button">Copy</button><pre>import numpy as np
+import pandas as pd
+
+df = pd.read_csv("participant_level.csv", dtype={"participant_id": str})
+study = df[df.split != "Testing"]   # the textbook: Training + Validation
+exam = df[df.split == "Testing"]    # the exam
+print(len(study), "textbook people,", len(exam), "exam people")</pre></div>
+      <p class="expect">You should see: <b>516 textbook people, 130 exam people</b>.</p>
+    </div></div>
+
+    <div class="step"><div class="n"></div><div class="body">
+      <h3>Write the scoring function</h3>
+      <p>This computes MAE, RMSE and r for any set of guesses. You write it once and use it for every method.</p>
+      <div class="code"><button type="button">Copy</button><pre>from scipy.stats import pearsonr
+
+def score(guess, truth):
+    guess, truth = np.asarray(guess, float), np.asarray(truth, float)
+    ok = ~np.isnan(guess) &amp; ~np.isnan(truth)      # skip missing values
+    guess, truth = guess[ok], truth[ok]
+    mae = np.mean(np.abs(guess - truth))
+    rmse = np.sqrt(np.mean((guess - truth) ** 2))
+    r = pearsonr(guess, truth)[0] if np.std(guess) &gt; 1e-9 else None   # no r when everyone gets the same guess
+    return round(mae, 3), round(rmse, 3), (round(r, 3) if r is not None else "—")</pre></div>
+    </div></div>
+
+    <div class="step"><div class="n"></div><div class="body">
+      <h3>Method 1: average guess</h3>
+      <div class="code"><button type="button">Copy</button><pre>rows = []
+for trait in ["X", "C"]:
+    truth = f"p_{trait}_observer"
+    average = study[truth].mean()                    # learned from the textbook only
+    guess = np.full(len(exam), average)              # same guess for every exam person
+    mae, rmse, r = score(guess, exam[truth])
+    rows.append({"method": "1. Average guess", "trait": trait, "MAE": mae, "RMSE": rmse, "r": r})
+pd.DataFrame(rows)</pre></div>
+    </div></div>
+
+    <div class="step"><div class="n"></div><div class="body">
+      <h3>Method 2: the AI's direct scores</h3>
+      <p>Columns like <code>V16:X</code> hold the AI's extraversion score after it watched 16 frames (still images) from the video. We tried 8, 16 and 32 frames.</p>
+      <div class="code"><button type="button">Copy</button><pre>for trait in ["X", "C"]:
+    truth = f"p_{trait}_observer"
+    for frames in [8, 16, 32]:
+        guess = exam[f"V{frames}:{trait}"]
+        mae, rmse, r = score(guess, exam[truth])
+        rows.append({"method": f"2. AI direct score ({frames} frames)", "trait": trait,
+                     "MAE": mae, "RMSE": rmse, "r": r})
+results = pd.DataFrame(rows)
+results</pre></div>
+      <div class="good"><p class="expect"><b>Check your work:</b> the r values should come out around <b>.23–.34 for X</b> and <b>.35–.40 for C</b>. Those are the numbers we got in October. If yours match, everything so far is correct.</p></div>
+    </div></div>
+
+    <div class="step"><div class="n"></div><div class="body">
+      <h3>Method 3: practise with fake data</h3>
+      <p>The real behaviour table is not ready yet, so we make up 10 random "behaviours" per person. Random numbers cannot predict personality, so <strong>r should come out close to 0</strong>. That is the point: it shows the code runs and does not "cheat".</p>
+      <p>The code also picks the best setting for Ridge (called <code>alpha</code>, how cautious the formula is). It tries several values, learns on Training, checks on Validation, keeps the best one, then learns again on Training + Validation and is graded on Testing.</p>
+      <div class="code"><button type="button">Copy</button><pre>from sklearn.linear_model import Ridge
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+# FAKE behaviour table. Next week, replace these 3 lines with:
+# features = pd.read_csv("behaviour_features.csv", dtype={"participant_id": str})
+rng = np.random.default_rng(0)
+features = pd.DataFrame(rng.normal(size=(len(df), 10)), columns=[f"fake_{i}" for i in range(10)])
+features["participant_id"] = df.participant_id.values
+
+feature_cols = [c for c in features.columns if c != "participant_id"]
+data = df.merge(features, on="participant_id")
+train = data[data.split == "Training"]
+val = data[data.split == "Validation"]
+test = data[data.split == "Testing"]
+
+def make_model(alpha):
+    return make_pipeline(StandardScaler(), Ridge(alpha=alpha))
+
+for trait in ["X", "C"]:
+    truth = f"p_{trait}_observer"
+    # 1) choose alpha: learn on Training, check RMSE on Validation
+    best = min([0.1, 1, 10, 100, 1000],
+               key=lambda a: score(make_model(a).fit(train[feature_cols], train[truth])
+                                   .predict(val[feature_cols]), val[truth])[1])
+    # 2) learn again on the whole textbook, then take the exam
+    textbook = pd.concat([train, val])
+    model = make_model(best).fit(textbook[feature_cols], textbook[truth])
+    mae, rmse, r = score(model.predict(test[feature_cols]), test[truth])
+    print(f"{trait}: best alpha = {best}, MAE = {mae}, RMSE = {rmse}, r = {r}")</pre></div>
+      <p class="expect">You should see small r values (somewhere near 0, maybe up to about ±0.15) for both traits. Don't add these to the final table; they are practice only.</p>
+    </div></div>
+
+    <div class="step"><div class="n"></div><div class="body">
+      <h3>Save your table</h3>
+      <div class="code"><button type="button">Copy</button><pre>results.to_csv("task2_results.csv", index=False)
+files.download("task2_results.csv")</pre></div>
+      <p>Also save the notebook itself: <strong>File → Save a copy in Drive</strong>.</p>
+    </div></div>
+
+  </div>
+</section>
+
+<section>
+  <h2>What to hand in</h2>
+  <ol>
+    <li><strong>The table</strong> (methods 1 and 2 now, method 3 added next week), in this shape:</li>
+  </ol>
+  <div class="tbl"><table>
+    <thead><tr><th>Method</th><th>X: MAE</th><th>X: RMSE</th><th>X: r</th><th>C: MAE</th><th>C: RMSE</th><th>C: r</th></tr></thead>
+    <tbody>
+      <tr><td>1. Average guess</td><td>…</td><td>…</td><td>—</td><td>…</td><td>…</td><td>—</td></tr>
+      <tr><td>2. AI direct (8 / 16 / 32 frames)</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+      <tr><td>3. Behaviour → Ridge</td><td colspan="6">next week</td></tr>
+    </tbody>
+  </table></div>
+  <ol start="2">
+    <li><strong>Two short paragraphs</strong> in plain English: which method did best and by how much, and why MAE alone can be misleading (see the yellow box above).</li>
+    <li><strong>Your Colab notebook</strong>, shared with Timur and Zhanibek, so the paper can say the results are reproducible.</li>
+  </ol>
+  <p>Next week, when you get <code>behaviour_features.csv</code>, open the same notebook, replace the 3 fake-data lines in step 6 as the comment says, run it again, and add the method 3 row.</p>
+</section>
+
+<section>
+  <h2>Still open (we'll tell you)</h2>
+  <ul>
+    <li>Our psychology client still has to confirm that X and C are the right traits, and that the psychologists' scores (not the people's own self-ratings) are the right "true score". For now, use <code>p_X_observer</code> and <code>p_C_observer</code>.</li>
+    <li>Stuck on anything? Message Timur or Zhanibek with a screenshot of the error.</li>
+  </ul>
+</section>
+
+<footer>Team Croton · ICT302 · Murdoch University Dubai · Dataset: AVI-Personality (academic, non-commercial use only)</footer>
+</div>
+
+<script>
+document.querySelectorAll(".code button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const text = btn.nextElementSibling.textContent;
+    const done = () => { btn.textContent = "Copied"; setTimeout(() => (btn.textContent = "Copy"), 1500); };
+    const fallback = () => {
+      const range = document.createRange(); range.selectNodeContents(btn.nextElementSibling);
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range); btn.textContent = "Press Ctrl+C";
+    };
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  });
+});
+</script>
