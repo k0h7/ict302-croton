@@ -187,7 +187,8 @@ doc.add_heading("Table 2. H2: HEXACO labels and competency ratings (Pearson r, a
 table(["HEXACO label"] + list(COMP.values()), matrix(t3a, HEX), [8.4, 3.3, 3.3, 3.3, 3.3, 3.3], font=8.5, bold_if=star,
       note=f"n = {t3a.n.min()}–{t3a.n.max()}. * q < .05 after Benjamini–Hochberg correction over the {len(t3a)} pairs. Observer ratings come "
            "from trained raters, on the personality-targeted questions (H, X, A, C only) or on the generic questions (all six traits). "
-           "\"Interview performance\" is the dataset's hireability rating (mean_rating_hirea); this label is still to be confirmed with Dr Mosanya.")
+           "\"Interview performance\" is the dataset's own label for mean_rating_hirea, defined in the AVI-Personality codebook as "
+           "\"overall interview performance / hireability for the management-traineeship role\" (recruiter rating, 1–5).")
 
 doc.add_heading("Table 3. H2: behaviour features and competency ratings (Spearman ρ, all participants)", 1)
 table(["Behaviour feature"] + list(COMP.values()), matrix(t3b, FEAT), [5.4, 3.3, 3.3, 3.3, 3.3, 3.3], font=8.5, bold_if=star,
