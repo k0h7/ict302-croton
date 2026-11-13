@@ -48,4 +48,4 @@ evidence that a model "reveals" personality.
 
 ## Team
 
-Maryam Asif, Tomiris Shaikenova, Teimur Bairamaliev, Zhanibek Shaikenov, Sacaria, Mahsa Mohammad Ahrari.
+Maryam Asif, Tomiris Shaikenova, Teimur Bairamaliev, Zhanibek Shaikenov, Sacaria Joby, Mahsa Mohammad Ahrari.
