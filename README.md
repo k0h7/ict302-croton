@@ -1,9 +1,8 @@
 # ICT302 Team Croton: VLM-extracted behaviour features, personality and competencies
 
-Murdoch University Dubai, ICT302 capstone (Psychology × IT). Client: Dr Magdalena Mosanya. Supervisor: Dr Noor Alkhateeb.
+Murdoch University Dubai, ICT302 (Psychology × IT). Client: Dr Magdalena Mosanya. Supervisor: Dr Noor Alkhateeb.
 
-**Question.** Do observable behavioural features extracted by a vision-language model (Qwen3-VL-4B-Instruct) from asynchronous video
-interviews add information about personality judgments and recruiter-rated competencies, beyond trained psychologists' personality ratings?
+Vision-Language Model Qwen3-VL-4B-Instruct
 Dataset: AVI-Personality (646 participants; Training 452 / Validation 64 / Testing 130).
 
 ## Repository layout
