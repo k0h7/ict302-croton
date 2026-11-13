@@ -15,8 +15,6 @@ Dataset: AVI-Personality (646 participants; Training 452 / Validation 64 / Testi
 | `notebooks/features_lib.py`, `features_run.py`, `q12_frames.py` | Helpers for frame labelling and feature aggregation. |
 | `notebooks/test_*_synthetic.py` | Tests on synthetic data (no dataset needed). |
 | `eval/` | Final aggregate results: `h1_final.csv` (H1), `task3/` (H2: T3a–T3f tables, LaTeX, heatmaps), `feature_validation.csv`. |
-| `docs/results-tables-2026-11-11/` | Paper-ready results tables (Word + LaTeX) and the script that builds them (`docs/make_results_tables.py`). |
-| `docs/` | Dataset digest, computing environment, variable definitions, H2 statistical review, annotation guides, validation table. |
 
 ## Pipeline (Parts of `08_full_pipeline`)
 
