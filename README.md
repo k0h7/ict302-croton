@@ -11,6 +11,7 @@ Dataset: AVI-Personality (646 participants; Training 452 / Validation 64 / Testi
 | Path | Content |
 |---|---|
 | `notebooks/08_full_pipeline.ipynb` | **The full reproducible notebook** (Parts A–H). Open it in Google Colab. |
+| `notebooks/Croton_Pipeline_Walkthrough.ipynb` | Clean walkthrough for reading: the same code cells without development cells, with a short explanation and the key result of each part (built by `build_clean.py`). |
 | `notebooks/01_…` – `10_….py` | Source of each part (`.py` is the source of truth; `python notebooks/build.py` rebuilds the `.ipynb` files). |
 | `notebooks/features_lib.py`, `features_run.py`, `q12_frames.py` | Helpers for frame labelling and feature aggregation. |
 | `notebooks/test_*_synthetic.py` | Tests on synthetic data (no dataset needed). |
